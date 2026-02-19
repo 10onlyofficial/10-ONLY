@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 ONLY | The Essence</title>
+    
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.0/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5.0.0/300.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5.0.0/400.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-primary: #e5e5e5;
+            --text-secondary: #a3a3a3;
+            --accent: #c5a065;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor */
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        #cursor.hovered {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(197, 160, 101, 0.2);
+            border-color: transparent;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.5s ease-out;
+        }
+
+        .loader-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            animation: pulse 3s infinite;
+        }
+
+        /* Hero Animation */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://image.qwenlm.ai/public_source/ec78315a-d2e9-489b-abe6-9b82ae433d43/1f9627bc3-471b-468a-acef-54aaeb67a148.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            animation: slowZoom 20s infinite alternate;
+            z-index: -1;
+            filter: blur(2px);
+        }
+
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Parallax Texture */
+        .parallax-section {
+            background-image: url('https://image.qwenlm.ai/public_source/ec78315a-d2e9-489b-abe6-9b82ae433d43/1b079368c-b472-44d5-af09-2155d0d0127d.png');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+        
+        .parallax-overlay {
+            background: rgba(5, 5, 5, 0.85);
+            position: absolute;
+            inset: 0;
+        }
+
+        /* Ritual Icons */
+        .ritual-icon {
+            opacity: 0.3;
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .ritual-icon.active {
+            opacity: 1;
+            transform: scale(1.1);
+            color: var(--accent);
+        }
+
+        /* Secret Modal */
+        #secret-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 9998;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            backdrop-filter: blur(5px);
+        }
+        #secret-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Utility */
+        .text-gold { color: var(--accent); }
+        .border-gold { border-color: var(--accent); }
+        
+        /* Instagram Button Hover */
+        .ig-btn:hover svg {
+            transform: scale(1.1);
+            fill: var(--accent);
+        }
+        .ig-btn svg {
+            transition: transform 0.3s, fill 0.3s;
+            fill: white;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            #cursor { display: none; }
+            body { cursor: auto; }
+            .parallax-section { background-attachment: scroll; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-text">BREATHE.</div>
+    </div>
+
+    <!-- Secret Modal -->
+    <div id="secret-modal" class="flex-col text-center p-8">
+        <h2 class="text-3xl serif text-gold mb-4">You are one of the few.</h2>
+        <p class="text-gray-400 mb-8 max-w-md">Thank you for listening to the silence. Here is a moment just for you.</p>
+        <div class="w-16 h-16 border border-gold rounded-full flex items-center justify-center mx-auto animate-spin-slow">
+            <span class="text-gold text-xl">✦</span>
+        </div>
+        <button onclick="closeSecret()" class="mt-12 text-xs uppercase tracking-widest text-gray-500 hover:text-white transition-colors">Return to Silence</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        <div class="hero-bg"></div>
+        <div class="z-10 reveal active">
+            <h1 class="text-5xl md:text-8xl font-light tracking-widest mb-4 text-white drop-shadow-lg">10 ONLY</h1>
+            <p class="text-sm md:text-lg text-gray-300 tracking-[0.3em] uppercase mb-12 font-light">Feel, don't explain.</p>
+            
+            <a href="https://instagram.com/10only.official" target="_blank" class="ig-btn inline-flex items-center justify-center w-16 h-16 rounded-full border border-white/20 hover:border-gold/50 hover:bg-white/5 transition-all duration-500 group">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+            <p class="mt-4 text-xs text-gray-500 uppercase tracking-widest">Join the ritual</p>
+        </div>
+        
+        <div class="absolute bottom-10 animate-bounce">
+            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="parallax-section min-h-screen flex items-center justify-center py-24 px-6 relative">
+        <div class="parallax-overlay"></div>
+        <div class="relative z-10 max-w-2xl text-center">
+            <h2 class="text-3xl md:text-4xl serif text-gold mb-12 reveal">The Philosophy</h2>
+            <div class="space-y-8 text-lg md:text-xl text-gray-300 font-light leading-relaxed">
+                <p class="reveal" style="transition-delay: 100ms;">
+                    10 ONLY was born from a single belief: true luxury is restraint.
+                </p>
+                <p class="reveal" style="transition-delay: 300ms;">
+                    One fragrance. One week. Never to return.
+                    Ten numbered editions. 1/10 to 10/10.
+                </p>
+                <p class="reveal" style="transition-delay: 500ms;">
+                    Crafted in silence. Worn by the few who understand that rarity is the ultimate luxury.
+                </p>
+                <p class="reveal text-gold italic" style="transition-delay: 700ms;">
+                    "We do not sell perfume. We sell the memory of who you wish to be."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ritual Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center bg-[#0a0a0a] px-6 py-20">
+        <h2 class="text-3xl md:text-5xl serif text-white mb-4 reveal">The Ritual</h2>
+        <p class="text-gray-500 uppercase tracking-widest text-sm mb-16 reveal">Close your eyes. Breathe. Choose.</p>
+
+        <div class="flex space-x-8 md:space-x-16 mb-16 reveal">
+            <div class="ritual-icon text-4xl" id="icon-1">🌙</div>
+            <div class="ritual-icon text-4xl" id="icon-2">✨</div>
+            <div class="ritual-icon text-4xl" id="icon-3">🤫</div>
+            <div class="ritual-icon text-4xl" id="icon-4">💫</div>
+        </div>
+
+        <div class="reveal flex items-center space-x-4">
+            <button id="audio-toggle" class="flex items-center space-x-2 text-xs uppercase tracking-widest text-gray-500 hover:text-gold transition-colors border border-gray-800 px-6 py-3 rounded-full">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                <span id="audio-text">Enable Ambience</span>
+            </button>
+        </div>
+        
+        <a href="https://instagram.com/10only.official" class="mt-12 text-gold border-b border-gold pb-1 hover:text-white hover:border-white transition-all reveal">Join the ritual on Instagram</a>
+    </section>
+
+    <!-- Instagram Feed Simulation -->
+    <section class="py-24 bg-black px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-2xl serif text-gray-400">@10only.official</h2>
+                <p class="text-xs text-gray-600 mt-2 uppercase tracking-widest">Curated Moments</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+                <!-- Image 1 -->
+                <div class="group relative aspect-[4/5] overflow-hidden reveal cursor-none-item">
+                    <img src="https://image.qwenlm.ai/public_source/ec78315a-d2e9-489b-abe6-9b82ae433d43/122ad6ecc-1e63-4dca-9110-b70aa1716e5d.png" alt="Mood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <p class="text-white serif italic text-lg">This is 10 ONLY.</p>
+                    </div>
+                </div>
+                <!-- Image 2 -->
+                <div class="group relative aspect-[4/5] overflow-hidden reveal cursor-none-item" style="transition-delay: 100ms;">
+                    <img src="https://image.qwenlm.ai/public_source/ec78315a-d2e9-489b-abe6-9b82ae433d43/1d69781df-4dd0-447a-8455-cafe2b7fbc3f.png" alt="Mood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <p class="text-white serif italic text-lg">Follow the story.</p>
+                    </div>
+                </div>
+                <!-- Image 3 -->
+                <div class="group relative aspect-[4/5] overflow-hidden reveal cursor-none-item" style="transition-delay: 200ms;">
+                    <img src="https://image.qwenlm.ai/public_source/ec78315a-d2e9-489b-abe6-9b82ae433d43/14679b973-b949-4ddd-9b85-a6e37625fe09.png" alt="Mood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <p class="text-white serif italic text-lg">Pure essence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 bg-[#050505] text-center">
+        <div class="flex flex-col items-center space-y-6">
+            <a href="https://instagram.com/10only.official" class="text-gray-500 hover:text-gold transition-colors">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+            <p class="text-xs text-gray-600 tracking-widest">© 10 ONLY — Crafted in silence. Worn in confidence.</p>
+            
+            <div class="mt-4">
+                <input type="email" placeholder="Press & Collaboration" class="bg-transparent border-b border-gray-800 text-xs text-gray-400 py-2 focus:outline-none focus:border-gold w-48 text-center transition-colors">
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 1500);
+            }, 2000);
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const hoverItems = document.querySelectorAll('a, button, .cursor-none-item');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        hoverItems.forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+            item.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Ritual Icons Animation
+        const icons = [document.getElementById('icon-1'), document.getElementById('icon-2'), document.getElementById('icon-3'), document.getElementById('icon-4')];
+        let currentIcon = 0;
+
+        setInterval(() => {
+            icons.forEach(icon => icon.classList.remove('active'));
+            icons[currentIcon].classList.add('active');
+            currentIcon = (currentIcon + 1) % icons.length;
+        }, 2000);
+
+        // Audio Toggle (Web Audio API for simple chime)
+        const audioBtn = document.getElementById('audio-toggle');
+        const audioText = document.getElementById('audio-text');
+        let isAudioOn = false;
+        let audioContext = null;
+
+        audioBtn.addEventListener('click', () => {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            isAudioOn = !isAudioOn;
+            
+            if (isAudioOn) {
+                audioText.innerText = "Ambience Active";
+                audioBtn.classList.add('text-gold', 'border-gold');
+                audioBtn.classList.remove('text-gray-500', 'border-gray-800');
+                playChime();
+            } else {
+                audioText.innerText = "Enable Ambience";
+                audioBtn.classList.remove('text-gold', 'border-gold');
+                audioBtn.classList.add('text-gray-500', 'border-gray-800');
+            }
+        });
+
+        function playChime() {
+            if (!audioContext) return;
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(440, audioContext.currentTime); // A4
+            oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + 1);
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 2);
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 2);
+        }
+
+        // Secret Page Easter Egg (Type "10")
+        let keySequence = [];
+        const secretCode = ['1', '0'];
+
+        document.addEventListener('keydown', (e) => {
+            keySequence.push(e.key);
+            if (keySequence.length > 2) {
+                keySequence.shift();
+            }
+
+            if (keySequence.join('') === secretCode.join('')) {
+                document.getElementById('secret-modal').classList.add('open');
+                keySequence = []; // Reset
+            }
+        });
+
+        function closeSecret() {
+            document.getElementById('secret-modal').classList.remove('open');
+        }
+    </script>
+</body>
+</html>
+
